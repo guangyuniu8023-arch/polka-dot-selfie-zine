@@ -5,7 +5,7 @@
 | 字段 | 类型 | 必填 | 默认值 | 说明 |
 | :--- | :--- | :--- | :--- | :--- |
 | `photos` | `string[]` | 是 | 无 | 工作区相对路径数组，**支持任意 `1..N` 条照片与/或视频片段混传**（兼容别名 `media` / `items` / `clips` / `photo` / `source`）；6 套标志性杂志版式按页号 `idx % 6` 自动循环，推荐 6～9 条素材体验全套版式。 |
-| `text` | `string[] \| object` | 否 | 5 组中性默认词 | 5 组可定制文案槽位（兼容 `texts` / `captions`）：数组顺序 `[matrix, pink_word, split_caption, cover_title, cover_sub]`；超过 5 条时供后续循环页轮用；也可传对象形式。 |
+| `text` | `string[] \| object` | 否 | 5 组中性默认英文词 | 5 组可定制文案槽位（默认纯英文，仅用户明确要求时支持中文兜底，兼容 `texts` / `captions`）：数组顺序 `[matrix, pink_word, split_caption, cover_title, cover_sub]`；超过 5 条时供后续循环页轮用；也可传对象形式。 |
 | `archetypes` | `number[]` | 否 | `[0,1,2,3,4,5,...]` | 可选手动指定每页使用的版式编号（`0..5`）。 |
 | `duration` | `number` | 否 | `2.0 * N` 秒 | 可选成片总时长（秒，范围 `2.0~120.0`），单条素材默认 `3.0` 秒。 |
 | `speed` | `number` | 否 | `1.0` | 可选翻页倍率（范围 `0.5~3.0`，未传 `duration` 时生效）。 |
@@ -35,5 +35,5 @@
 
 - `assets/fonts/Oswald-Bold.ttf`（SIL OFL 1.1，荧光粉超高拉长展示词与封面三行窄粗大字）
 - `assets/fonts/CourierPrime-Regular.ttf`（SIL OFL 1.1，纤细等宽字符矩阵、白栏单行微注与封面右上细注）
-- `assets/fonts/NotoSansSC-Bold.ttf`（SIL OFL 1.1，中文自动补字）
+- `assets/fonts/NotoSansSC-Bold.ttf`（SIL OFL 1.1，仅在用户明确指定中文文案时的字形兜底）
 - `assets/fonts/OFL.txt`（SIL Open Font License 1.1 许可全文）
